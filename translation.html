@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سجل الترجمة | حكايا مانغا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#10213f; --night-deep:#0a1630;
+  --gold:#d4a52e; --gold-soft:#e9cf86;
+  --turq:#2ba8a0; --turq-dk:#1b6f6a;
+  --sand:#f2e4c4; --sand-dk:#e3d0a3;
+  --ink:#1b1b2a; --brown:#6b3b1f;
+  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23d4a52e' stroke-opacity='.16' stroke-width='1.2'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.15rem;line-height:1.9;color:var(--sand);background:var(--night) var(--star)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--turq);outline-offset:3px}
+h1,h2,h3,.brand,nav a,.btn{font-family:"Reem Kufi","Amiri",sans-serif}
+.ja{direction:ltr;text-align:left;font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}
+
+/* الرأس */
+header{background:var(--night-deep);border-bottom:3px double var(--gold);position:sticky;top:0;z-index:100}
+.bar{max-width:1040px;margin:0 auto;padding:.9rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font-size:1.7rem;font-weight:700;color:var(--gold);text-decoration:none}
+nav ul{list-style:none;padding:0;display:flex;gap:.25rem 1.5rem}
+nav a{text-decoration:none;font-size:1.05rem;border-bottom:2px solid transparent;padding:.2rem .1rem}
+nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--gold);color:var(--gold-soft)}
+.menu-btn{display:none;background:none;border:2px solid var(--gold);color:var(--gold-soft);font:inherit;font-family:"Reem Kufi",sans-serif;padding:.2rem .9rem;border-radius:999px;cursor:pointer}
+@media (max-width:640px){
+  .menu-btn{display:block}
+  nav{display:none;position:absolute;top:100%;inset-inline:0;background:var(--night-deep);border-bottom:3px double var(--gold)}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0}
+  nav a{display:block;padding:.9rem 1.5rem;border-bottom:1px solid rgba(233,207,134,.2)}
+}
+
+/* عنوان الصفحة */
+.page-head{text-align:center;padding:3rem 1.25rem 2.4rem;background:var(--night-deep);border-bottom:3px double var(--gold)}
+.page-head h1{font-size:clamp(2rem,5vw,3rem);color:var(--gold-soft);line-height:1.4}
+.page-head p{margin-top:.4rem;opacity:.85}
+
+/* التخطيط */
+.layout{max-width:1060px;margin:2.5rem auto 4.5rem;padding:0 1.25rem;display:flex;gap:2.2rem;align-items:flex-start}
+.main-col{flex:3;min-width:0}
+.side-col{flex:1;min-width:200px;position:sticky;top:86px}
+.back{display:inline-block;margin-bottom:1.5rem;color:var(--gold-soft);text-decoration:none;font-family:"Reem Kufi",sans-serif;border-bottom:2px solid transparent}
+.back:hover{border-bottom-color:var(--gold)}
+
+/* بطاقة الملاحظة */
+.note{background:var(--sand);color:var(--ink);border:3px solid var(--gold);border-radius:10px;margin-bottom:2rem;overflow:hidden;box-shadow:5px 5px 0 var(--night-deep)}
+.note-head{display:flex;gap:1rem;align-items:flex-start;padding:1rem 1.4rem;background:var(--night-deep);color:var(--sand)}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--night-deep);display:grid;place-items:center;font-family:"Reem Kufi",sans-serif;font-weight:700}
+.note-jp{font-size:1.1rem;line-height:1.7}
+.note-jp small{display:block;font-size:.8rem;opacity:.65;margin-top:2px}
+.note-ar{background:var(--turq-dk);color:var(--sand);padding:.9rem 1.4rem;font-size:1.35rem;line-height:1.8;border-block:2px solid var(--night-deep)}
+.toggle{display:flex;align-items:center;gap:.5rem;width:100%;background:none;border:0;border-top:1px solid var(--sand-dk);padding:.7rem 1.4rem;font:inherit;font-family:"Reem Kufi",sans-serif;font-size:1rem;color:var(--brown);cursor:pointer;text-align:start}
+.toggle:hover{background:var(--sand-dk)}
+.toggle .arrow{margin-inline-start:auto;font-size:.75rem}
+.note-body{display:none;padding:1.3rem 1.4rem}
+.note-body.open{display:block}
+.bd-title{font-family:"Reem Kufi",sans-serif;color:var(--turq-dk);font-size:1.05rem;margin-bottom:.9rem;padding-bottom:.4rem;border-bottom:1px solid var(--sand-dk)}
+.row{display:grid;grid-template-columns:170px 1fr;gap:.3rem 1.2rem;padding-block:.8rem;font-size:1rem;line-height:1.75}
+.row+.row{border-top:1px dashed var(--sand-dk)}
+.w-ar{font-weight:700;font-size:1.3rem;color:var(--turq-dk);line-height:1.5}
+.w-desc{font-size:.95rem}
+.w-desc em{font-style:normal;font-weight:700;color:var(--brown)}
+.ref{opacity:.7;font-size:.88rem}
+.tag{display:inline-block;background:var(--gold-soft);color:var(--ink);border-radius:3px;font-size:.72rem;font-weight:700;padding:0 7px;margin-inline-start:4px;vertical-align:middle}
+
+/* الشريط الجانبي */
+.side{background:var(--sand);color:var(--ink);border:3px solid var(--gold);border-radius:10px;padding:1.2rem 1.3rem;box-shadow:5px 5px 0 var(--night-deep)}
+.side h3{color:var(--turq-dk);font-size:1.1rem;margin-bottom:.8rem;padding-bottom:.5rem;border-bottom:2px solid var(--sand-dk)}
+.side a{display:flex;gap:.6rem;align-items:center;text-decoration:none;color:var(--brown);font-size:.95rem;font-weight:700;padding:.6rem .4rem;border-bottom:1px dashed var(--sand-dk)}
+.side a:last-child{border-bottom:0}
+.side a::before{content:"◀";font-size:.65rem;color:var(--gold)}
+.side a:hover{background:var(--sand-dk);color:var(--turq-dk)}
+
+footer{background:var(--night-deep);border-top:3px double var(--gold);text-align:center;padding:2rem 1rem 2.4rem;font-size:1rem}
+footer ul{list-style:none;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem 1.5rem;margin-bottom:.8rem}
+footer a{color:var(--gold-soft)}
+
+@media (max-width:760px){
+  .layout{flex-direction:column}
+  .side-col{position:static;width:100%}
+  .row{grid-template-columns:1fr;gap:.1rem}
+  .note-head{flex-direction:column;gap:.5rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html">حكايا مانغا</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">القائمة</button>
+    <nav id="mainNav" aria-label="القائمة الرئيسية">
+      <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="translation.html" aria-current="page">سجل الترجمة</a></li>
+        <li><a href="blog.html">المدونة</a></li>
+        <li><a href="gallery.html">المعرض</a></li>
+        <li><a href="contact.html">تواصل</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <h1>ملاحظات الترجمة</h1>
+  <p>الحوار الياباني الأصلي ← الترجمة العربية + تحليل الكلمات والقواعد</p>
+</div>
+
+<div class="layout">
+  <div class="main-col">
+    <a class="back" href="index.html">→ الرئيسية</a>
+
+    <!-- ملاحظة ٠: ترجمة رواية -->
+    <article class="note">
+      <div class="note-head">
+        <div class="num">★</div>
+        <div class="note-jp ja" lang="ja">「私の人生は、その瞬間から始まったような気がする。」<small>小説翻訳 / ترجمة أدبية</small></div>
+      </div>
+      <div class="note-ar">«أشعر كأنّ حياتي بدأت في تلك اللحظة.»</div>
+      <button class="toggle" onclick="toggleNote(this)" aria-expanded="true"><span>🔍 تحليل الكلمات والقواعد</span><span class="arrow">▲</span></button>
+      <div class="note-body open">
+        <div class="bd-title">تحليل الكلمات</div>
+        <div class="row"><div class="w-ar">أشعر</div><div class="w-desc ja">「気がする／感じる」<br>動詞 <em lang="ar">شعر</em> の一人称単数・現在形。<span class="tag">مضارع</span></div></div>
+        <div class="row"><div class="w-ar">كأنّ</div><div class="w-desc ja">「まるで〜のように」＝「〜ような」にあたる。<br>後ろに文が続き、主語の名詞は対格になる（<em lang="ar">إنّ</em> の仲間）。</div></div>
+        <div class="row"><div class="w-ar">حياتي</div><div class="w-desc ja"><em lang="ar">حياة</em>（人生）＋ <em lang="ar">ـي</em>（私の）。</div></div>
+        <div class="row"><div class="w-ar">بدأت</div><div class="w-desc ja">「始まった」<em lang="ar">بدأ</em> の完了形。<span class="tag">ماضي</span><br>主語 <em lang="ar">حياة</em> が女性名詞なので、語尾に <em lang="ar">ـت</em> が付く。</div></div>
+        <div class="row"><div class="w-ar">في تلك اللحظة</div><div class="w-desc ja"><em lang="ar">في</em> ＝ 〜に ／ <em lang="ar">تلك</em> ＝ あの（女性名詞用） ／ <em lang="ar">لحظة</em> ＝ 瞬間。</div></div>
+      </div>
+    </article>
+
+    <!-- ملاحظة ١ -->
+    <article class="note">
+      <div class="note-head">
+        <div class="num">1</div>
+        <div class="note-jp ja" lang="ja">「よし！河童を捕まえて一攫千金目指すぞ！」<small>النص الأصلي / الحوار الياباني</small></div>
+      </div>
+      <div class="note-ar">«حسنًا! سأقبض على كابا وأصبح ثريًا بين ليلة وضحاها!»</div>
+      <button class="toggle" onclick="toggleNote(this)" aria-expanded="true"><span>🔍 تحليل الكلمات والقواعد</span><span class="arrow">▲</span></button>
+      <div class="note-body open">
+        <div class="bd-title">تحليل الكلمات</div>
+        <div class="row"><div class="w-ar">حسنًا!</div><div class="w-desc ja">「よし！」にあたる掛け声。英語の “Okay!” に近い。<br><span class="ref">語尾の <span lang="ar">ـًا</span> は副詞の対格。</span></div></div>
+        <div class="row"><div class="w-ar">سأقبض على</div><div class="w-desc ja">「捕まえるぞ」<br><em lang="ar">س</em>（未来を表す接頭辞）＋ <em lang="ar">أقبض</em>（<em lang="ar">قبض</em> の一人称単数）。<span class="tag">مستقبل</span><br><span class="ref"><em lang="ar">قبض على</em> は「〜を捕まえる」。<em lang="ar">على</em> とセットで使う。</span></div></div>
+        <div class="row"><div class="w-ar">كابا</div><div class="w-desc ja">「河童」の音写。日本文化由来なので、そのまま使うのが自然。<br><span class="ref">必要なら <span lang="ar">مخلوق أسطوري ياباني</span>（日本の伝説の生き物）と注記できる。</span></div></div>
+        <div class="row"><div class="w-ar">وأصبح ثريًا</div><div class="w-desc ja">「そして金持ちになる」<br><em lang="ar">و</em> ＝ そして ／ <em lang="ar">أصبح</em> ＝ 〜になる ／ <em lang="ar">ثريّ</em> ＝ 裕福な。<br><span class="ref"><em lang="ar">أصبح</em> の補語は対格になるので <em lang="ar">ثريًا</em>。</span></div></div>
+        <div class="row"><div class="w-ar">بين ليلة وضحاها</div><div class="w-desc ja">「一攫千金」「一晩のうちに」のニュアンスを出せる定型表現。<br><span class="ref">直訳は「夜とその翌朝のあいだ」。</span></div></div>
+      </div>
+    </article>
+
+    <!-- ملاحظة ٢ -->
+    <article class="note">
+      <div class="note-head">
+        <div class="num">2</div>
+        <div class="note-jp ja" lang="ja">「借金作ってなにしてるの？」<small>النص الأصلي / الحوار الياباني</small></div>
+      </div>
+      <div class="note-ar">«لقد استدنتَ، فماذا تفعل الآن؟»</div>
+      <button class="toggle" onclick="toggleNote(this)" aria-expanded="true"><span>🔍 تحليل الكلمات والقواعد</span><span class="arrow">▲</span></button>
+      <div class="note-body open">
+        <div class="bd-title">تحليل الكلمات</div>
+        <div class="row"><div class="w-ar">لقد استدنتَ</div><div class="w-desc ja">「借金をした」<br><em lang="ar">استدان</em>（借金する）の完了形・二人称男性単数。<span class="tag">ماضي</span><br><em lang="ar">لقد</em> は完了を強める。<span class="ref">相手が女性なら <span lang="ar">استدنتِ</span>。</span></div></div>
+        <div class="row"><div class="w-ar">فـ</div><div class="w-desc ja">「それで」「だから」。前の文を受けて次につなぐ接続詞。</div></div>
+        <div class="row"><div class="w-ar">ماذا</div><div class="w-desc ja">「何」疑問詞。</div></div>
+        <div class="row"><div class="w-ar">تفعل</div><div class="w-desc ja">「している」<em lang="ar">فعل</em>（する）の現在形・二人称男性単数。<span class="tag">مضارع</span><br><span class="ref">相手が女性なら <span lang="ar">تفعلين</span>。</span></div></div>
+        <div class="row"><div class="w-ar">الآن</div><div class="w-desc ja">「今」。原文にはないが、「いま何をしているの？」の感じを出すために足した。</div></div>
+      </div>
+    </article>
+
+    <!-- ملاحظة ٣ -->
+    <article class="note">
+      <div class="note-head">
+        <div class="num">3</div>
+        <div class="note-jp ja" lang="ja">「あんたなんか人間じゃない」<small>النص الأصلي / الحوار الياباني</small></div>
+      </div>
+      <div class="note-ar">«أنتَ لستَ إنسانًا أصلًا.»</div>
+      <button class="toggle" onclick="toggleNote(this)" aria-expanded="true"><span>🔍 تحليل الكلمات والقواعد</span><span class="arrow">▲</span></button>
+      <div class="note-body open">
+        <div class="bd-title">تحليل الكلمات</div>
+        <div class="row"><div class="w-ar">أنتَ</div><div class="w-desc ja">「あなた」。</div></div>
+        <div class="row"><div class="w-ar">لستَ</div><div class="w-desc ja">「〜ではない」<br>否定の動詞 <em lang="ar">ليس</em> の二人称男性単数。<span class="tag">نفي</span><br><span class="ref">補語は対格になる。</span></div></div>
+        <div class="row"><div class="w-ar">إنسانًا</div><div class="w-desc ja">「人間」。<em lang="ar">ليس</em> の補語なので対格（<em lang="ar">ـًا</em>）。</div></div>
+        <div class="row"><div class="w-ar">أصلًا</div><div class="w-desc ja">「そもそも」「全然」。「〜なんか」の見下す感じを出す。</div></div>
+        <div class="row"><div class="w-ar">⚠️ أنتَ を入れた理由</div><div class="w-desc ja">アラビア語は <em lang="ar">لستَ</em> だけでも「あなたは〜ない」と分かる。<br>あえて <em lang="ar">أنتَ</em> を付けると「お前こそ」と強調され、「あんた」の軽蔑が出る。</div></div>
+      </div>
+    </article>
+
+    <!-- كرّر البطاقة أعلاه لإضافة ملاحظة جديدة -->
+  </div>
+
+  <aside class="side-col">
+    <div class="side">
+      <h3>📂 メニュー</h3>
+      <a href="grammar.html">文法ノート</a>
+      <a href="novel.html">小説翻訳</a>
+      <a href="studyblog.html">勉強のひとことブログ</a>
+      <a href="dictionary.html">辞書</a>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <ul>
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="translation.html">سجل الترجمة</a></li>
+    <li><a href="blog.html">المدونة</a></li>
+    <li><a href="gallery.html">المعرض</a></li>
+    <li><a href="contact.html">تواصل</a></li>
+  </ul>
+  <p>© 2026 حكايا مانغا</p>
+</footer>
+
+<script>
+function toggleNote(btn){
+  var body=btn.nextElementSibling;
+  var open=body.classList.toggle('open');
+  btn.setAttribute('aria-expanded',open);
+  btn.querySelector('.arrow').textContent=open?'▲':'▼';
+}
+var mb=document.getElementById('menuBtn'),nav=document.getElementById('mainNav');
+mb.addEventListener('click',function(){
+  var o=nav.classList.toggle('open');
+  mb.setAttribute('aria-expanded',o);
+});
+</script>
+</body>
+</html>
